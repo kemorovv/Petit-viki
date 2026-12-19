@@ -1,11 +1,25 @@
 # Petit-viki
 
-Небольшое Windows-приложение для быстрого доступа к двум русскоязычным ресурсам Petit Planet:
+Уютный Windows-навигатор по Petit Planet: два русскоязычных ресурса доступны прямо во встроенном окне приложения.
 
-- [Магазин Гленна](https://gameta.gg/petit-planet/ru/glenns-goods/)
-- [Petit Planet Wiki](https://petitplanet.life/ru/)
+- **Магазин Гленна** — ежедневный рынок, предметы и цены: [открыть сайт](https://gameta.gg/petit-planet/ru/glenns-goods/).
+- **Petit Planet Wiki** — гайды и инструменты: [открыть сайт](https://petitplanet.life/ru/).
 
-Приложение написано на Python и PySide6. Сайты открываются во встроенном окне, а верхняя панель позволяет переключаться между ними, возвращаться назад, переходить вперёд и обновлять страницу.
+Переключайтесь между сайтами с верхней панели, используйте кнопки назад, вперёд и обновления. Интерфейс сочетает тёплую кремовую палитру с космическими сине-фиолетовыми оттенками.
+
+## Превью сайтов
+
+### Магазин Гленна
+
+![Превью сайта «Магазин Гленна»](screenshots/glenn-market.png)
+
+### Petit Planet Wiki
+
+![Превью сайта Petit Planet Wiki](screenshots/petit-planet-wiki.png)
+
+## Скачать
+
+Windows-приложение без установки: загрузите `Petit-viki-1.0-windows.zip` в разделе [Releases](https://github.com/kemorovv/Petit-viki/releases/latest), распакуйте архив и запустите `Petit-viki.exe`.
 
 ## Запуск из исходников
 
@@ -19,7 +33,7 @@ py app.py
 ## Сборка EXE
 
 ```powershell
-pyinstaller --noconfirm --clean --windowed --name Petit-viki --icon assets/icon.ico --add-data "assets;assets" app.py
+pyinstaller --noconfirm --clean --onefile --windowed --name Petit-viki --icon assets/icon.ico --add-data "assets;assets" app.py
 ```
 
-Готовый файл появится в `dist/Petit-viki.exe`. GitHub Actions автоматически собирает EXE при отправке изменений в `main` и загружает его как артефакт для проверки. Публикация релиза выполняется отдельно после вашего одобрения EXE.
+Готовый файл появится в `dist/Petit-viki.exe`. GitHub Actions собирает Windows-версию при отправке изменений в `main`.

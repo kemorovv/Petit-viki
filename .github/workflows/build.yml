@@ -5,9 +5,11 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'v*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -34,3 +36,32 @@ jobs:
             dist/Petit-viki.exe
             dist/Petit-viki-1.0-windows.zip
           if-no-files-found: error
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Petit-viki 1.0
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          body: |
+            # Petit-viki 1.0
+
+            Уютный Windows-навигатор по Petit Planet с доступом к Магазину Гленна и Petit Planet Wiki во встроенном окне.
+
+            ## Возможности
+            - Переключение между двумя русскоязычными сайтами Petit Planet.
+            - Навигация назад и вперёд, обновление страницы.
+            - Кремово-бежевая оболочка с космическими сине-фиолетовыми акцентами.
+            - Один автономный Windows EXE, собранный из Python-приложения.
+
+            ## Установка
+            Скачайте `Petit-viki-1.0-windows.zip`, распакуйте архив и запустите `Petit-viki.exe`.
+
+            ## Скриншоты и исходный код
+            README со скриншотами: https://github.com/kemorovv/Petit-viki#превью-сайтов
+            Исходный код: https://github.com/kemorovv/Petit-viki
+          files: |
+            dist/Petit-viki.exe
+            dist/Petit-viki-1.0-windows.zip
+          draft: false
+          prerelease: false
